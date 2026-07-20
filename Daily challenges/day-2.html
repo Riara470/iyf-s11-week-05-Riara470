@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dynamic Element Creator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 30px;
+      max-width: 600px;
+      margin: auto;
+    }
+    #addBtn {
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 6px;
+    }
+    .paragraph-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f1f1f1;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 6px;
+    }
+    .delete-btn {
+      background: #f44336;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Dynamic Element Creator</h1>
+  <button id="addBtn">Add Paragraph</button>
+  
+  <div id="container"></div>
+
+  <script>
+    // 1. SELECT elements
+    const addBtn = document.getElementById('addBtn');
+    const container = document.getElementById('container');
+    let counter = 1; // to number the paragraphs
+
+    // 2. CLICK EVENT on Add button
+    addBtn.addEventListener('click', function() {
+      // 3. CREATE new elements
+      const paragraphBox = document.createElement('div');
+      paragraphBox.classList.add('paragraph-box');
+
+      const paragraph = document.createElement('p');
+      paragraph.textContent = `Paragraph ${counter}: This is a dynamically created paragraph.`;
+
+      const deleteBtn = document.createElement('button');
+      deleteBtn.textContent = 'Delete';
+      deleteBtn.classList.add('delete-btn');
+
+      // 4. DELETE EVENT for this specific button
+      deleteBtn.addEventListener('click', function() {
+        paragraphBox.remove(); // removes the whole box
+      });
+
+      // 5. ADD them to the page
+      paragraphBox.appendChild(paragraph);
+      paragraphBox.appendChild(deleteBtn);
+      container.appendChild(paragraphBox);
+
+      counter++; // increase number for next paragraph
+    });
+  </script>
+</body>
+</html>

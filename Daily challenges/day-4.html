@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Content Copier</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 30px;
+      max-width: 800px;
+      margin: auto;
+    }
+    .container {
+      display: flex;
+      gap: 20px;
+      margin: 20px 0;
+    }
+    .box {
+      flex: 1;
+      min-height: 150px;
+      padding: 15px;
+      border: 2px dashed #ccc;
+      border-radius: 8px;
+    }
+    #source {
+      background: #e3f2fd;
+      cursor: grab;
+    }
+    #target {
+      background: #fff3e0;
+    }
+    #copyBtn {
+      padding: 12px 24px;
+      font-size: 16px;
+      background: #2196F3;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    h3 {
+      margin-top: 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>Content Copier</h1>
+  
+  <button id="copyBtn">Copy to Target</button>
+  
+  <div class="container">
+    <div id="source" class="box" draggable="true">
+      <h3>Source Div</h3>
+      <p>This is the original content. You can copy me!</p>
+      <ul>
+        <li>Item 1</li>
+        <li>Item 2</li>
+      </ul>
+    </div>
+
+    <div id="target" class="box">
+      <h3>Target Div</h3>
+      <p>Content will appear here...</p>
+    </div>
+  </div>
+
+  <script>
+    const copyBtn = document.getElementById('copyBtn');
+    const source = document.getElementById('source');
+    const target = document.getElementById('target');
+
+    // 1. CLICK EVENT - Copy button
+    copyBtn.addEventListener('click', function() {
+      target.innerHTML = source.innerHTML; // copies everything
+    });
+
+    // 2. BONUS: DRAG AND DROP
+    source.addEventListener('dragstart', function(e) {
+      e.dataTransfer.setData('text/html', source.innerHTML);
+    });
+
+    target.addEventListener('dragover', function(e) {
+      e.preventDefault(); // must allow drop
+      target.style.border = '2px solid #2196F3';
+    });
+
+    target.addEventListener('dragleave', function() {
+      target.style.border = '2px dashed #ccc';
+    });
+
+    target.addEventListener('drop', function(e) {
+      e.preventDefault();
+      const data = e.dataTransfer.getData('text/html');
+      target.innerHTML = data; // paste the content
+      target.style.border = '2px dashed #ccc';
+    });
+  </script>
+</body>
+</html>

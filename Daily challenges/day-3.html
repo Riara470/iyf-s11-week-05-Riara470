@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Image Remover</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 30px;
+      text-align: center;
+    }
+    #removeBtn {
+      padding: 12px 24px;
+      font-size: 16px;
+      cursor: pointer;
+      background: #ff5722;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      margin-bottom: 20px;
+    }
+    .gallery {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    img {
+      width: 200px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 8px;
+      transition: 0.3s;
+    }
+  </style>
+</head>
+<body>
+  <h1>Image Remover</h1>
+  <button id="removeBtn">Remove All Images</button>
+  
+  <div class="gallery">
+    <img src="https://picsum.photos/200/150?random=1" alt="Random 1">
+    <img src="https://picsum.photos/200/150?random=2" alt="Random 2">
+    <img src="https://picsum.photos/200/150?random=3" alt="Random 3">
+    <img src="https://picsum.photos/200/150?random=4" alt="Random 4">
+  </div>
+
+  <script>
+    const removeBtn = document.getElementById('removeBtn');
+    const images = document.querySelectorAll('img');
+    let imagesRemoved = false; // to track toggle state
+
+    removeBtn.addEventListener('click', function() {
+      
+      // OPTION 1: REMOVE completely
+      // images.forEach(img => img.remove());
+      
+      // OPTION 2: BONUS - TOGGLE hide/show
+      images.forEach(function(img) {
+        if (imagesRemoved) {
+          img.style.display = 'block'; // show
+        } else {
+          img.style.display = 'none'; // hide
+        }
+      });
+      
+      imagesRemoved = !imagesRemoved; // flip the state
+      
+      // change button text
+      removeBtn.textContent = imagesRemoved ? 'Show All Images' : 'Remove All Images';
+    });
+  </script>
+</body>
+</html>

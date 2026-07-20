@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dark Mode Toggle</title>
+  <style>
+    /* 1. ANIMATE THE TRANSITION */
+    body {
+      font-family: Arial, sans-serif;
+      padding: 40px;
+      text-align: center;
+      background: #ffffff;
+      color: #333;
+      transition: background 0.4s ease, color 0.4s ease; /* smooth animation */
+    }
+
+    /* 2. DARK MODE CLASS */
+    body.dark-mode {
+      background: #1a1a1a;
+      color: #f1f1f1;
+    }
+
+    #toggleBtn {
+      padding: 12px 24px;
+      font-size: 16px;
+      cursor: pointer;
+      background: #333;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      transition: 0.3s;
+    }
+    body.dark-mode #toggleBtn {
+      background: #f1f1f1;
+      color: #333;
+    }
+
+    .card {
+      background: #f5f5f5;
+      padding: 20px;
+      border-radius: 10px;
+      margin-top: 20px;
+      transition: 0.4s;
+    }
+    body.dark-mode .card {
+      background: #2a2a2a;
+    }
+  </style>
+</head>
+<body>
+  <h1>Dark Mode Toggle</h1>
+  <p>Click the button to switch themes</p>
+  
+  <button id="toggleBtn">🌙 Dark Mode</button>
+
+  <div class="card">
+    <h2>This is a card</h2>
+    <p>The colors will animate smoothly when you toggle.</p>
+  </div>
+
+  <script>
+    const toggleBtn = document.getElementById('toggleBtn');
+    const body = document.body;
+
+    // 1. LOAD SAVED PREFERENCE on page load
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'dark') {
+      body.classList.add('dark-mode');
+      toggleBtn.textContent = '☀️ Light Mode';
+    }
+
+    // 2. CLICK EVENT - TOGGLE CLASS ON BODY
+    toggleBtn.addEventListener('click', function() {
+      body.classList.toggle('dark-mode'); // adds or removes the class
+      
+      // 3. SAVE PREFERENCE
+      if (body.classList.contains('dark-mode')) {
+        localStorage.setItem('theme', 'dark');
+        toggleBtn.textContent = '☀️ Light Mode';
+      } else {
+        localStorage.setItem('theme', 'light');
+        toggleBtn.textContent = '🌙 Dark Mode';
+      }
+    });
+  </script>
+</body>
+</html>
